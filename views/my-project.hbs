@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Project - Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 shadow-sm">
+        <div class="container px-4 px-lg-5">
+            <a class="navbar-brand fw-bold text-danger fs-3" href="/">
+                <img src="https://dumbways.id/assets/images/brandred.png" alt="Logo" width="40" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-semibold">
+                    <li class="nav-item me-3"><a class="nav-link text-dark" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active text-dark" href="/my-project">My Project</a></li>
+                </ul>
+                <div class="d-flex"><a href="/contact" class="btn btn-dark rounded-3 px-4 py-2 fw-medium">Contact Me</a></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-8 col-lg-6">
+                <h2 class="text-center fw-bold mb-4">ADD MY PROJECT</h2>
+                <form id="projectForm">
+                    <div class="mb-3">
+                        <label for="projectName" class="form-label fw-bold">Project Name</label>
+                        <input type="text" class="form-control custom-input" id="projectName" required>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="startDate" class="form-label fw-bold">Start Date</label>
+                            <input type="date" class="form-control custom-input" id="startDate" required>
+                        </div>
+                        <div class="col-md-6 mt-3 mt-md-0">
+                            <label for="endDate" class="form-label fw-bold">End Date</label>
+                            <input type="date" class="form-control custom-input" id="endDate" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label fw-bold">Description</label>
+                        <textarea class="form-control custom-input" id="description" rows="4" required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Technologies</label>
+                        <div class="row">
+                            <div class="col-6 mb-2">
+                                <div class="form-check">
+                                    <input class="form-check-input tech-checkbox" type="checkbox" value="Node Js" id="nodeJs">
+                                    <label class="form-check-label text-secondary fw-medium" for="nodeJs">Node Js</label>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-2">
+                                <div class="form-check">
+                                    <input class="form-check-input tech-checkbox" type="checkbox" value="Next Js" id="nextJs">
+                                    <label class="form-check-label text-secondary fw-medium" for="nextJs">Next Js</label>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-2">
+                                <div class="form-check">
+                                    <input class="form-check-input tech-checkbox" type="checkbox" value="React Js" id="reactJs">
+                                    <label class="form-check-label text-secondary fw-medium" for="reactJs">React Js</label>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-2">
+                                <div class="form-check">
+                                    <input class="form-check-input tech-checkbox" type="checkbox" value="TypeScript" id="typeScript">
+                                    <label class="form-check-label text-secondary fw-medium" for="typeScript">TypeScript</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="uploadImage" class="form-label fw-bold">Upload Image</label>
+                        <div class="input-group custom-input overflow-hidden p-0">
+                            <label class="input-group-text bg-light border-0 text-secondary" for="uploadImage" style="cursor: pointer;">choose</label>
+                            <input type="file" class="form-control border-0" id="uploadImage" disabled>
+                            <span class="input-group-text bg-white border-0"><i class="fas fa-paperclip"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn btn-dark rounded-pill px-5 fw-bold">submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <hr class="mb-5">
+        <h2 class="text-center fw-bold mb-4">MY PROJECT</h2>
+        
+        <div class="mb-5 text-center">
+            <h5 class="fw-bold mb-3 text-secondary">Filter by Technology</h5>
+            <div class="btn-group flex-wrap gap-2" role="group">
+                <button type="button" class="btn btn-outline-dark rounded-pill filter-btn active" onclick="filterProjects('All', event)">All Projects</button>
+                <button type="button" class="btn btn-outline-dark rounded-pill filter-btn" onclick="filterProjects('Node Js', event)">Node Js</button>
+                <button type="button" class="btn btn-outline-dark rounded-pill filter-btn" onclick="filterProjects('Next Js', event)">Next Js</button>
+                <button type="button" class="btn btn-outline-dark rounded-pill filter-btn" onclick="filterProjects('React Js', event)">React Js</button>
+                <button type="button" class="btn btn-outline-dark rounded-pill filter-btn" onclick="filterProjects('TypeScript', event)">TypeScript</button>
+            </div>
+        </div>
+
+        <div id="projectsContainer" class="row g-4">
+            </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'DumbwaysProjects';
+        const dummyImage = 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+
+        function getDuration(start, end) {
+            let startDate = new Date(start);
+            let endDate = new Date(end);
+            let diffTime = Math.abs(endDate - startDate);
+            let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            let diffMonths = Math.floor(diffDays / 30);
+            
+            if (diffMonths > 0) return `${diffMonths} bulan`;
+            return `${diffDays} hari`;
+        }
+
+        function getTechIcons(techArray) {
+            let iconsHtml = '';
+            // built-in HOF: forEach menggunakan Callback
+            techArray.forEach(tech => {
+                if(tech === 'Node Js') iconsHtml += '<i class="fa-brands fa-node-js fs-4 me-3"></i>';
+                if(tech === 'Next Js') iconsHtml += '<i class="fa-brands fa-js fs-4 me-3"></i>'; 
+                if(tech === 'React Js') iconsHtml += '<i class="fa-brands fa-react fs-4 me-3"></i>';
+                if(tech === 'TypeScript') iconsHtml += '<i class="fa-solid fa-code fs-4 me-3"></i>'; 
+            });
+            return iconsHtml;
+        }
+
+        function getProjects() {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        }
+
+        // DAY 6: Refactor renderProjects menerima argument (default value array semua project)
+        function renderProjects(projectsToRender = getProjects()) {
+            const container = document.getElementById('projectsContainer');
+
+            if (projectsToRender.length === 0) {
+                container.innerHTML = '<p class="text-center text-secondary w-100">Project tidak ditemukan.</p>';
+                return;
+            }
+
+            // DAY 6: Built-in HOF .map() menggunakan Callback Arrow Function
+            container.innerHTML = projectsToRender.map(project => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 rounded-4 shadow-sm p-3 h-100 project-card-hover">
+                        <img src="${project.image}" class="card-img-top rounded-3 mb-3 object-fit-cover" height="200" alt="project">
+                        <div class="card-body p-0 d-flex flex-column">
+                            <h5 class="fw-bold mb-1">
+                                <a href="/project-detail?id=${project.id}" class="text-dark text-decoration-none hover-blue">${project.name}</a>
+                            </h5>
+                            <p class="text-secondary small mb-3">durasi: ${project.duration}</p>
+                            <p class="text-secondary flex-grow-1" style="font-size: 0.9rem;">
+                                ${project.description.substring(0, 100)}...
+                            </p>
+                            <div class="mb-4 text-dark">
+                                ${getTechIcons(project.technologies)}
+                            </div>
+                            <div class="d-flex gap-2 mt-auto">
+                                <button class="btn btn-dark w-100 rounded-pill btn-sm">edit</button>
+                                <button class="btn btn-dark w-100 rounded-pill btn-sm" onclick="deleteProject(${project.id})">delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // DAY 6: Implementasi Filter Functionality menggunakan HOF .filter()
+        function filterProjects(tech, event) {
+            // Update styling tombol aktif
+            if(event) {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active', 'btn-dark');
+                    btn.classList.add('btn-outline-dark');
+                });
+                event.target.classList.remove('btn-outline-dark');
+                event.target.classList.add('active', 'btn-dark');
+            }
+
+            const allProjects = getProjects();
+            
+            if (tech === 'All') {
+                renderProjects(allProjects);
+            } else {
+                // Built-in HOF .filter() menerima Callback Function
+                const filteredProjects = allProjects.filter(function(project) {
+                    return project.technologies.includes(tech);
+                });
+                renderProjects(filteredProjects);
+            }
+        }
+
+        function addProject(event) {
+            event.preventDefault(); // Mencegah reload (callback behavior)
+            
+            const name = document.getElementById('projectName').value;
+            const start = document.getElementById('startDate').value;
+            const end = document.getElementById('endDate').value;
+            const desc = document.getElementById('description').value;
+            
+            const techElements = document.querySelectorAll('.tech-checkbox:checked');
+            let technologies = [];
+            // built-in HOF .forEach()
+            techElements.forEach(item => technologies.push(item.value));
+
+            if(new Date(start) > new Date(end)) {
+                alert("End Date tidak boleh lebih kecil dari Start Date!");
+                return;
+            }
+
+            const newProject = {
+                id: Date.now(),
+                name: name,
+                startDate: start,
+                endDate: end,
+                duration: getDuration(start, end),
+                description: desc,
+                technologies: technologies,
+                image: dummyImage
+            };
+
+            const projects = getProjects();
+            projects.unshift(newProject);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+            
+            event.target.reset();
+            
+            // Kembalikan filter ke 'All' setelah menambah project
+            const allBtn = document.querySelector('.filter-btn');
+            filterProjects('All', { target: allBtn }); 
+        }
+
+        function deleteProject(id) {
+            let projects = getProjects();
+            // Built-in HOF .filter()
+            projects = projects.filter(p => p.id !== id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+            renderProjects();
+        }
+
+        // Event Listener menerima Callback
+        document.getElementById('projectForm').addEventListener('submit', addProject);
+        renderProjects();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
